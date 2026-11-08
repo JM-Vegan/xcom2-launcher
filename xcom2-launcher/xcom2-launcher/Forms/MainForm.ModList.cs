@@ -18,7 +18,11 @@ using XCOM2Launcher.Steam;
 
 namespace XCOM2Launcher.Forms
 {
-    public partial class MainForm : Form
+    // Dummy class to prevent the designer from trying to load this file,
+    // which would generate a resx file and cause an error.
+    internal class MainForm_ModList_NoDesigner { }
+
+    public partial class MainForm
     {
         public ModList Mods => Settings.Mods;
         public Dictionary<string, ModTag> AvailableTags => Settings.Tags;

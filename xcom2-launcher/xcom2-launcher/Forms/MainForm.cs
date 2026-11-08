@@ -10,12 +10,11 @@ using System.Windows.Forms;
 using BrightIdeasSoftware;
 using XCOM2Launcher.Mod;
 using XCOM2Launcher.XCOM;
-using JR.Utils.GUI.Forms;
 using XCOM2Launcher.Classes.Mod;
 
 namespace XCOM2Launcher.Forms
 {
-    public partial class MainForm
+    public partial class MainForm : Form
     {
         private static readonly log4net.ILog Log = log4net.LogManager.GetLogger(nameof(MainForm));
         private const string ExclamationIconKey = "Exclamation";
