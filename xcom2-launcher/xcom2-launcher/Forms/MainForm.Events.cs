@@ -7,7 +7,6 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FastColoredTextBoxNS;
-using JR.Utils.GUI.Forms;
 using Steamworks;
 using XCOM2Launcher.Classes;
 using XCOM2Launcher.Helper;
@@ -18,6 +17,10 @@ using XCOM2Launcher.XCOM;
 
 namespace XCOM2Launcher.Forms
 {
+    // Dummy class to prevent the designer from trying to load this file,
+    // which would generate a resx file and cause an error.
+    internal class MainForm_Events_NoDesigner { }
+
     partial class MainForm
     {
         internal void RegisterEvents()

@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace JR.Utils.GUI.Forms
+namespace XCOM2Launcher.Forms
 {
     /*  FlexibleMessageBox – A flexible replacement for the .NET MessageBox
      * 
@@ -277,13 +277,13 @@ namespace JR.Utils.GUI.Forms
             private void InitializeComponent()
             {
                 this.components = new System.ComponentModel.Container();
-                this.button1 = new System.Windows.Forms.Button();
-                this.richTextBoxMessage = new System.Windows.Forms.RichTextBox();
-                this.FlexibleMessageBoxFormBindingSource = new System.Windows.Forms.BindingSource(this.components);
-                this.panel1 = new System.Windows.Forms.Panel();
-                this.pictureBoxForIcon = new System.Windows.Forms.PictureBox();
-                this.button2 = new System.Windows.Forms.Button();
-                this.button3 = new System.Windows.Forms.Button();
+                this.button1 = new Button();
+                this.richTextBoxMessage = new RichTextBox();
+                this.FlexibleMessageBoxFormBindingSource = new BindingSource(this.components);
+                this.panel1 = new Panel();
+                this.pictureBoxForIcon = new PictureBox();
+                this.button2 = new Button();
+                this.button3 = new Button();
                 ((System.ComponentModel.ISupportInitialize)(this.FlexibleMessageBoxFormBindingSource)).BeginInit();
                 this.panel1.SuspendLayout();
                 ((System.ComponentModel.ISupportInitialize)(this.pictureBoxForIcon)).BeginInit();
@@ -291,7 +291,7 @@ namespace JR.Utils.GUI.Forms
                 // 
                 // button1
                 // 
-                this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+                this.button1.Anchor = ((AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
                 this.button1.AutoSize = true;
                 this.button1.DialogResult = System.Windows.Forms.DialogResult.OK;
                 this.button1.Location = new System.Drawing.Point(11, 67);
@@ -305,15 +305,15 @@ namespace JR.Utils.GUI.Forms
                 // 
                 // richTextBoxMessage
                 // 
-                this.richTextBoxMessage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                this.richTextBoxMessage.Anchor = ((AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
                 | System.Windows.Forms.AnchorStyles.Left)
                 | System.Windows.Forms.AnchorStyles.Right)));
                 this.richTextBoxMessage.BackColor = System.Drawing.Color.White;
                 this.richTextBoxMessage.BorderStyle = System.Windows.Forms.BorderStyle.None;
-                this.richTextBoxMessage.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.FlexibleMessageBoxFormBindingSource, "MessageText", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
+                this.richTextBoxMessage.DataBindings.Add(new Binding("Text", this.FlexibleMessageBoxFormBindingSource, "MessageText", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
                 this.richTextBoxMessage.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
                 this.richTextBoxMessage.Location = new System.Drawing.Point(50, 26);
-                this.richTextBoxMessage.Margin = new System.Windows.Forms.Padding(0);
+                this.richTextBoxMessage.Margin = new Padding(0);
                 this.richTextBoxMessage.Name = "richTextBoxMessage";
                 this.richTextBoxMessage.ReadOnly = true;
                 this.richTextBoxMessage.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
@@ -321,11 +321,11 @@ namespace JR.Utils.GUI.Forms
                 this.richTextBoxMessage.TabIndex = 0;
                 this.richTextBoxMessage.TabStop = false;
                 this.richTextBoxMessage.Text = "<Message>";
-                this.richTextBoxMessage.LinkClicked += new System.Windows.Forms.LinkClickedEventHandler(this.richTextBoxMessage_LinkClicked);
+                this.richTextBoxMessage.LinkClicked += new LinkClickedEventHandler(this.richTextBoxMessage_LinkClicked);
                 // 
                 // panel1
                 // 
-                this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                this.panel1.Anchor = ((AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
                 | System.Windows.Forms.AnchorStyles.Left)
                 | System.Windows.Forms.AnchorStyles.Right)));
                 this.panel1.BackColor = System.Drawing.Color.White;
@@ -347,7 +347,7 @@ namespace JR.Utils.GUI.Forms
                 // 
                 // button2
                 // 
-                this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+                this.button2.Anchor = ((AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
                 this.button2.DialogResult = System.Windows.Forms.DialogResult.OK;
                 this.button2.Location = new System.Drawing.Point(92, 67);
                 this.button2.MinimumSize = new System.Drawing.Size(0, 24);
@@ -360,7 +360,7 @@ namespace JR.Utils.GUI.Forms
                 // 
                 // button3
                 // 
-                this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+                this.button3.Anchor = ((AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
                 this.button3.AutoSize = true;
                 this.button3.DialogResult = System.Windows.Forms.DialogResult.OK;
                 this.button3.Location = new System.Drawing.Point(173, 67);
@@ -381,7 +381,7 @@ namespace JR.Utils.GUI.Forms
                 this.Controls.Add(this.button2);
                 this.Controls.Add(this.panel1);
                 this.Controls.Add(this.button1);
-                this.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.FlexibleMessageBoxFormBindingSource, "CaptionText", true));
+                this.DataBindings.Add(new Binding("Text", this.FlexibleMessageBoxFormBindingSource, "CaptionText", true));
                 this.MaximizeBox = false;
                 this.MinimizeBox = false;
                 this.MinimumSize = new System.Drawing.Size(276, 140);
@@ -398,13 +398,13 @@ namespace JR.Utils.GUI.Forms
                 this.PerformLayout();
             }
 
-            private System.Windows.Forms.Button button1;
-            private System.Windows.Forms.BindingSource FlexibleMessageBoxFormBindingSource;
-            private System.Windows.Forms.RichTextBox richTextBoxMessage;
-            private System.Windows.Forms.Panel panel1;
-            private System.Windows.Forms.PictureBox pictureBoxForIcon;
-            private System.Windows.Forms.Button button2;
-            private System.Windows.Forms.Button button3;
+            private Button button1;
+            private BindingSource FlexibleMessageBoxFormBindingSource;
+            private RichTextBox richTextBoxMessage;
+            private Panel panel1;
+            private PictureBox pictureBoxForIcon;
+            private Button button2;
+            private Button button3;
 
             #endregion
 
@@ -747,7 +747,7 @@ namespace JR.Utils.GUI.Forms
             /// Handles the LinkClicked event of the richTextBoxMessage control.
             /// </summary>
             /// <param name="sender">The source of the event.</param>
-            /// <param name="e">The <see cref="System.Windows.Forms.LinkClickedEventArgs"/> instance containing the event data.</param>
+            /// <param name="e">The <see cref="LinkClickedEventArgs"/> instance containing the event data.</param>
             private void richTextBoxMessage_LinkClicked(object sender, LinkClickedEventArgs e)
             {
                 try
@@ -767,7 +767,7 @@ namespace JR.Utils.GUI.Forms
             /// Handles the KeyUp event of the richTextBoxMessage control.
             /// </summary>
             /// <param name="sender">The source of the event.</param>
-            /// <param name="e">The <see cref="System.Windows.Forms.KeyEventArgs"/> instance containing the event data.</param>
+            /// <param name="e">The <see cref="KeyEventArgs"/> instance containing the event data.</param>
             void FlexibleMessageBoxForm_KeyUp(object sender, KeyEventArgs e)
             {
                 //Handle standard key strikes for clipboard copy: "Ctrl + C" and "Ctrl + Insert"
