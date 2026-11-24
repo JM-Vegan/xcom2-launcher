@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
-using XCOM2Launcher.Helper;
+using XCOM2Launcher.Classes.Helper;
 
 namespace XCOM2Launcher.Classes {
     [JsonObject(MemberSerialization.OptIn)]

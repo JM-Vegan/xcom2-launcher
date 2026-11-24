@@ -78,16 +78,16 @@
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
-
+	
   <ItemGroup>
     <Content Include="Resources\AML-Logo.png" />
     <Content Include="Resources\document-save-5.png" />
     <Content Include="Resources\X2-Logo.png" />
     <Content Include="Resources\xcom.ico" />
   </ItemGroup>
-  <Target Name="AfterBuild">
-    <ItemGroup>
-      <MoveToLibFolder Include="$(OutputPath)*.dll ; $(OutputPath)*.pdb ; $(OutputPath)*.xml" />
-    </ItemGroup>
-  </Target>
+
+  <ItemGroup>
+    <None Remove="gitversion.json" />
+  </ItemGroup>
+
 </Project>
