@@ -1,5 +1,4 @@
 ﻿using BrightIdeasSoftware;
-using JR.Utils.GUI.Forms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,7 +11,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using XCOM2Launcher.Classes.Mod;
 using XCOM2Launcher.XCOM;
-using XCOM2Launcher.Classes.Mod;
 
 namespace XCOM2Launcher.Forms
 {
