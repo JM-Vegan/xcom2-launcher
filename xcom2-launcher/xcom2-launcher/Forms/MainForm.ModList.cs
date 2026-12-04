@@ -518,7 +518,7 @@ namespace XCOM2Launcher.Forms
                 });
 
                 // unsubscribe
-                if (mod.Source == ModSource.SteamWorkshop)
+                if (mod.Source == ModSource.SteamWorkshop && !mod.State.HasFlag(ModState.NotInstalled))
                     Workshop.Unsubscribe((ulong)mod.WorkshopID);
 
                 if (!keepEntries)
