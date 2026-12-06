@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Newtonsoft.Json;
@@ -155,7 +154,7 @@ namespace XCOM2Launcher.Mod
                 var regexp = new Regex(@"(?<!\\\\)\[(/?)(.*?)(?<!\\\\)\]");
                 dsc = regexp.Replace(dsc, RTFEvaluator);
                 var replaceLinebreaks = new Regex(@"[\r\n]{1,2}");
-                dsc = replaceLinebreaks.Replace(dsc, @"\line ");
+                dsc = replaceLinebreaks.Replace(dsc, @"\par ");
                 return @"{\rtf1\ansi " + dsc + "}";
             }
 
@@ -164,16 +163,20 @@ namespace XCOM2Launcher.Mod
 
         private string RTFEvaluator(Match match)
         {
-            String output;
-            if (match.Groups[2].Value.StartsWith("url"))
+            bool isCloseTag = match.Groups[1].Value == "/";
+            string tag = match.Groups[2].Value;
+            string tagLower = tag.ToLower();
+            string output;
+
+            if (tagLower.StartsWith("url"))
             {
-                if (match.Groups[1].Value == "/")
+                if (isCloseTag)
                 {
                     return @"}}}";
                 }
-                else if (match.Groups[2].Value.Length > 3 && match.Groups[2].Value[3] == '=')
+                else if (tag.Length > 3 && tag[3] == '=')
                 {
-                    return @"{\field{\*\fldinst{HYPERLINK """ + match.Groups[2].Value.Substring(4) + @"""}}{\fldrslt{\ul ";
+                    return @"{\field{\*\fldinst{HYPERLINK """ + tag.Substring(4) + @"""}}{\fldrslt{\ul ";
                 }
                 else
                 {
@@ -182,13 +185,16 @@ namespace XCOM2Launcher.Mod
             }
             else
             {
-                switch (match.Groups[2].Value)
+                switch (tagLower)
                 {
                     case "h1":
-                        output = @"{\fs20 \b ";
+                        output = @"{\fs21\b ";
                         break;
-                    case "strike":
-                        output = @"{\strike ";
+                    case "h2":
+                        output = @"{\fs20\b ";
+                        break;
+                    case "h3":
+                        output = @"{\fs19\b ";
                         break;
                     case "b":
                         output = @"{\b ";
@@ -199,13 +205,46 @@ namespace XCOM2Launcher.Mod
                     case "u":
                         output = @"{\ul ";
                         break;
-                    default:
-                        output = "";
+                    case "*":
+                        output = "\u2022 ";
                         break;
+                    case "hr":
+                        output = @"\pard\qc " +
+                                 "----------------------------------------" + 
+                                 "----------------------------------------" +
+                                 @"\par\pard ";
+                        break;
+                    case "strike":
+                    case "spoiler":
+                        output = @"{\strike ";
+                        break;
+                    case "code":
+                    case "quote":
+                        output = @"\pard\li400{\fs16 ";
+                        break;
+                    case "list":
+                        output = @"\pard\li250\fi-150 ";
+                        break;
+                    default:
+                        return $"[{tag}]";
                 }
+
+                if (output != "" && isCloseTag)
+                    switch (tagLower)
+                    {
+                        case "code":
+                        case "quote":
+                            output = @"}\par\pard ";
+                            break;
+                        case "list":
+                            output = @"\par\pard ";
+                            break;
+                        default:
+                            output = "}";
+                            break;
+                    }
             }
-            if (output != "" && match.Groups[1].Value == "/")
-                output = "}";
+
             return output;
         }
 
