@@ -304,7 +304,6 @@ namespace XCOM2Launcher.Forms
 
 		#endregion
 
-
 		#region Basic
 
         private void Reset()
@@ -448,7 +447,6 @@ namespace XCOM2Launcher.Forms
         }
 
         #endregion
-
 
         #region Interface updates
 
@@ -716,7 +714,7 @@ namespace XCOM2Launcher.Forms
             }
 
             // show panel
-            horizontal_splitcontainer.Panel2Collapsed = false;
+            // horizontal_splitcontainer.Panel2Collapsed = false;
 
             // Update data
             modinfo_info_TitleTextBox.Text = m.Name;
@@ -885,6 +883,26 @@ namespace XCOM2Launcher.Forms
             SetModListItemColor(e.Item, mod);
         }
 
+        #endregion
+
+        #region Expand/Collapse_SplitView
+
+        private bool IsModListExpanded;
+        private bool IsModInfoExpanded;
+        private void ToggleModListSize()
+        {
+            horizontal_splitcontainer.Panel2Collapsed =
+                !horizontal_splitcontainer.Panel2Collapsed;
+        }
+        private void ToggleModInfoSize()
+        {
+            if (IsModInfoExpanded)
+                tableLayoutPanel3.ColumnStyles[0].Width = 0;
+            else tableLayoutPanel3.ColumnStyles[0].Width = 200;
+
+            horizontal_splitcontainer.Panel1Collapsed =
+                !horizontal_splitcontainer.Panel1Collapsed;
+        }
         #endregion
     }
 }
