@@ -40,6 +40,9 @@ namespace XCOM2Launcher.Forms
             // Restore states 
             InitMainGui(settings);
 
+            // Toggle modlist expansion if selected in AML settings
+            if (settings.StartModlistExpanded) ToggleModListSize();
+
             // Init interface
             InitModListView();
             InitDependencyListViews();
@@ -885,23 +888,31 @@ namespace XCOM2Launcher.Forms
 
         #endregion
 
-        #region Expand/Collapse_SplitView
+        #region Expand/Collapse - SplitView
 
         private bool IsModListExpanded;
         private bool IsModInfoExpanded;
         private void ToggleModListSize()
         {
+            IsModListExpanded = !IsModListExpanded;
+
             horizontal_splitcontainer.Panel2Collapsed =
                 !horizontal_splitcontainer.Panel2Collapsed;
+
+            labelFillsFreeSpace.Visible = !labelFillsFreeSpace.Visible;
         }
         private void ToggleModInfoSize()
         {
+            IsModInfoExpanded = !IsModInfoExpanded;
+
             if (IsModInfoExpanded)
                 tableLayoutPanel3.ColumnStyles[0].Width = 0;
             else tableLayoutPanel3.ColumnStyles[0].Width = 200;
 
             horizontal_splitcontainer.Panel1Collapsed =
                 !horizontal_splitcontainer.Panel1Collapsed;
+
+            labelFillsFreeSpace.Visible = !labelFillsFreeSpace.Visible;
         }
         #endregion
     }

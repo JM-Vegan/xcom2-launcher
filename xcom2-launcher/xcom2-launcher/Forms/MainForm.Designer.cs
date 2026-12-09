@@ -33,7 +33,7 @@
             this.main_statusstrip = new System.Windows.Forms.StatusStrip();
             this.status_toolstrip_label = new System.Windows.Forms.ToolStripStatusLabel();
             this.progress_toolstrip_progressbar = new System.Windows.Forms.ToolStripProgressBar();
-            this.labelCenterStatusBar = new System.Windows.Forms.ToolStripStatusLabel();
+            this.labelFillsFreeSpace = new System.Windows.Forms.ToolStripStatusLabel();
             this.appRestartPendingLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.main_menustrip = new System.Windows.Forms.MenuStrip();
             this.runToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -263,7 +263,7 @@
             this.main_statusstrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.status_toolstrip_label,
             this.progress_toolstrip_progressbar,
-            this.labelCenterStatusBar,
+            this.labelFillsFreeSpace,
             this.appRestartPendingLabel});
             this.main_statusstrip.Location = new System.Drawing.Point(0, 719);
             this.main_statusstrip.Name = "main_statusstrip";
@@ -285,16 +285,17 @@
             this.progress_toolstrip_progressbar.Size = new System.Drawing.Size(120, 16);
             this.progress_toolstrip_progressbar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             // 
-            // labelCenterStatusBar
+            // labelFillsFreeSpace
             // 
-            this.labelCenterStatusBar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.labelCenterStatusBar.ForeColor = System.Drawing.Color.Red;
-            this.labelCenterStatusBar.Name = "labelCenterStatusBar";
-            this.labelCenterStatusBar.Size = new System.Drawing.Size(647, 17);
-            this.labelCenterStatusBar.Spring = true;
-            this.labelCenterStatusBar.Text = "CLICK HERE TO RETURN TO SPLIT VIEW";
-            this.labelCenterStatusBar.Visible = false;
-            this.labelCenterStatusBar.Click += new System.EventHandler(this.labelCenterStatusBar_Click);
+            this.labelFillsFreeSpace.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.labelFillsFreeSpace.ForeColor = System.Drawing.Color.Red;
+            this.labelFillsFreeSpace.Name = "labelFillsFreeSpace";
+            this.labelFillsFreeSpace.Size = new System.Drawing.Size(616, 17);
+            this.labelFillsFreeSpace.Spring = true;
+            this.labelFillsFreeSpace.Text = "CLICK HERE FOR SPLIT VIEW";
+            this.labelFillsFreeSpace.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.labelFillsFreeSpace.Visible = false;
+            this.labelFillsFreeSpace.Click += new System.EventHandler(this.labelFillsFreeSpace_Click);
             // 
             // appRestartPendingLabel
             // 
@@ -723,7 +724,7 @@
             // 
             this.horizontal_splitcontainer.Panel2.Controls.Add(this.modinfo_groupbox);
             this.horizontal_splitcontainer.Size = new System.Drawing.Size(970, 656);
-            this.horizontal_splitcontainer.SplitterDistance = 363;
+            this.horizontal_splitcontainer.SplitterDistance = 358;
             this.horizontal_splitcontainer.SplitterWidth = 5;
             this.horizontal_splitcontainer.TabIndex = 5;
             // 
@@ -778,7 +779,7 @@
             this.modlist_ListObjectListView.Location = new System.Drawing.Point(0, 33);
             this.modlist_ListObjectListView.Name = "modlist_ListObjectListView";
             this.modlist_ListObjectListView.ShowItemCountOnGroups = true;
-            this.modlist_ListObjectListView.Size = new System.Drawing.Size(970, 299);
+            this.modlist_ListObjectListView.Size = new System.Drawing.Size(970, 294);
             this.modlist_ListObjectListView.SortGroupItemsByPrimaryColumn = false;
             this.modlist_ListObjectListView.SpaceBetweenGroups = 10;
             this.modlist_ListObjectListView.TabIndex = 0;
@@ -978,7 +979,7 @@
             this.pModsLegend.Controls.Add(this.cFilterNotLoaded);
             this.pModsLegend.Controls.Add(this.cFilterDuplicate);
             this.pModsLegend.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pModsLegend.Location = new System.Drawing.Point(0, 332);
+            this.pModsLegend.Location = new System.Drawing.Point(0, 327);
             this.pModsLegend.Name = "pModsLegend";
             this.pModsLegend.Size = new System.Drawing.Size(970, 31);
             this.pModsLegend.TabIndex = 5;
@@ -1314,7 +1315,7 @@
             this.modinfo_groupbox.Margin = new System.Windows.Forms.Padding(0);
             this.modinfo_groupbox.Name = "modinfo_groupbox";
             this.modinfo_groupbox.Padding = new System.Windows.Forms.Padding(0);
-            this.modinfo_groupbox.Size = new System.Drawing.Size(970, 288);
+            this.modinfo_groupbox.Size = new System.Drawing.Size(970, 293);
             this.modinfo_groupbox.TabIndex = 3;
             this.modinfo_groupbox.TabStop = false;
             this.modinfo_groupbox.Text = "Mod Info";
@@ -1332,7 +1333,7 @@
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 1;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(970, 275);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(970, 280);
             this.tableLayoutPanel3.TabIndex = 10;
             // 
             // modinfo_tabcontrol
@@ -1351,7 +1352,7 @@
             this.modinfo_tabcontrol.Margin = new System.Windows.Forms.Padding(0, 0, 2, 2);
             this.modinfo_tabcontrol.Name = "modinfo_tabcontrol";
             this.modinfo_tabcontrol.SelectedIndex = 0;
-            this.modinfo_tabcontrol.Size = new System.Drawing.Size(768, 273);
+            this.modinfo_tabcontrol.Size = new System.Drawing.Size(768, 278);
             this.modinfo_tabcontrol.TabIndex = 9;
             this.modinfo_tabcontrol.Selected += new System.Windows.Forms.TabControlEventHandler(this.ModInfoTabSelected);
             // 
@@ -1370,7 +1371,7 @@
             this.modinfo_details_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_details_tab.Name = "modinfo_details_tab";
             this.modinfo_details_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_details_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_details_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_details_tab.TabIndex = 0;
             this.modinfo_details_tab.Text = "Info";
             this.modinfo_details_tab.UseVisualStyleBackColor = true;
@@ -1460,7 +1461,7 @@
             this.modinfo_info_DescriptionRichTextBox.Location = new System.Drawing.Point(96, 58);
             this.modinfo_info_DescriptionRichTextBox.Name = "modinfo_info_DescriptionRichTextBox";
             this.modinfo_info_DescriptionRichTextBox.ReadOnly = true;
-            this.modinfo_info_DescriptionRichTextBox.Size = new System.Drawing.Size(660, 186);
+            this.modinfo_info_DescriptionRichTextBox.Size = new System.Drawing.Size(660, 191);
             this.modinfo_info_DescriptionRichTextBox.TabIndex = 8;
             this.modinfo_info_DescriptionRichTextBox.Text = "";
             this.modinfo_info_DescriptionRichTextBox.LinkClicked += new System.Windows.Forms.LinkClickedEventHandler(this.ControlLinkClicked);
@@ -1470,7 +1471,7 @@
             this.modinfo_notes_tab.Controls.Add(this.modInfoNotesText);
             this.modinfo_notes_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_notes_tab.Name = "modinfo_notes_tab";
-            this.modinfo_notes_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_notes_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_notes_tab.TabIndex = 6;
             this.modinfo_notes_tab.Text = "Notes";
             this.modinfo_notes_tab.UseVisualStyleBackColor = true;
@@ -1481,7 +1482,7 @@
             this.modInfoNotesText.EnableAutoDragDrop = true;
             this.modInfoNotesText.Location = new System.Drawing.Point(0, 0);
             this.modInfoNotesText.Name = "modInfoNotesText";
-            this.modInfoNotesText.Size = new System.Drawing.Size(760, 247);
+            this.modInfoNotesText.Size = new System.Drawing.Size(760, 252);
             this.modInfoNotesText.TabIndex = 2;
             this.modInfoNotesText.Text = "";
             this.modInfoNotesText.TextChanged += new System.EventHandler(this.modInfoNotesText_TextChanged);
@@ -1492,7 +1493,7 @@
             this.modinfo_readme_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_readme_tab.Name = "modinfo_readme_tab";
             this.modinfo_readme_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_readme_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_readme_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_readme_tab.TabIndex = 1;
             this.modinfo_readme_tab.Text = "ReadMe";
             this.modinfo_readme_tab.UseVisualStyleBackColor = true;
@@ -1517,7 +1518,7 @@
             this.modinfo_inspect_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_inspect_tab.Name = "modinfo_inspect_tab";
             this.modinfo_inspect_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_inspect_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_inspect_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_inspect_tab.TabIndex = 2;
             this.modinfo_inspect_tab.Text = "Inspect";
             this.modinfo_inspect_tab.UseVisualStyleBackColor = true;
@@ -1529,7 +1530,7 @@
             this.modinfo_inspect_propertygrid.LineColor = System.Drawing.SystemColors.ControlDark;
             this.modinfo_inspect_propertygrid.Location = new System.Drawing.Point(3, 3);
             this.modinfo_inspect_propertygrid.Name = "modinfo_inspect_propertygrid";
-            this.modinfo_inspect_propertygrid.Size = new System.Drawing.Size(754, 241);
+            this.modinfo_inspect_propertygrid.Size = new System.Drawing.Size(754, 246);
             this.modinfo_inspect_propertygrid.TabIndex = 9;
             this.modinfo_inspect_propertygrid.Layout += new System.Windows.Forms.LayoutEventHandler(this.modinfo_inspect_propertygrid_Layout);
             // 
@@ -1539,7 +1540,7 @@
             this.modinfo_config_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_config_tab.Name = "modinfo_config_tab";
             this.modinfo_config_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_config_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_config_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_config_tab.TabIndex = 3;
             this.modinfo_config_tab.Text = "Config";
             this.modinfo_config_tab.UseVisualStyleBackColor = true;
@@ -1562,7 +1563,7 @@
             this.modinfo_config_TableLayoutPanel.RowCount = 2;
             this.modinfo_config_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.modinfo_config_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.modinfo_config_TableLayoutPanel.Size = new System.Drawing.Size(754, 241);
+            this.modinfo_config_TableLayoutPanel.Size = new System.Drawing.Size(754, 246);
             this.modinfo_config_TableLayoutPanel.TabIndex = 13;
             // 
             // modinfo_ConfigFCTB
@@ -1598,7 +1599,7 @@
             this.modinfo_ConfigFCTB.Paddings = new System.Windows.Forms.Padding(0);
             this.modinfo_ConfigFCTB.SelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(255)))));
             this.modinfo_ConfigFCTB.ServiceColors = ((FastColoredTextBoxNS.ServiceColors)(resources.GetObject("modinfo_ConfigFCTB.ServiceColors")));
-            this.modinfo_ConfigFCTB.Size = new System.Drawing.Size(750, 209);
+            this.modinfo_ConfigFCTB.Size = new System.Drawing.Size(750, 214);
             this.modinfo_ConfigFCTB.TabIndex = 11;
             this.modinfo_ConfigFCTB.WordWrap = true;
             this.modinfo_ConfigFCTB.Zoom = 100;
@@ -1695,7 +1696,7 @@
             this.modinfo_changelog_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_changelog_tab.Name = "modinfo_changelog_tab";
             this.modinfo_changelog_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_changelog_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_changelog_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_changelog_tab.TabIndex = 4;
             this.modinfo_changelog_tab.Text = "Changelog";
             this.modinfo_changelog_tab.UseVisualStyleBackColor = true;
@@ -1707,7 +1708,7 @@
             this.modinfo_changelog_richtextbox.Location = new System.Drawing.Point(3, 3);
             this.modinfo_changelog_richtextbox.Name = "modinfo_changelog_richtextbox";
             this.modinfo_changelog_richtextbox.ReadOnly = true;
-            this.modinfo_changelog_richtextbox.Size = new System.Drawing.Size(754, 241);
+            this.modinfo_changelog_richtextbox.Size = new System.Drawing.Size(754, 246);
             this.modinfo_changelog_richtextbox.TabIndex = 0;
             this.modinfo_changelog_richtextbox.Text = "";
             this.modinfo_changelog_richtextbox.LinkClicked += new System.Windows.Forms.LinkClickedEventHandler(this.ControlLinkClicked);
@@ -1718,7 +1719,7 @@
             this.modinfo_dependencies_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_dependencies_tab.Name = "modinfo_dependencies_tab";
             this.modinfo_dependencies_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_dependencies_tab.Size = new System.Drawing.Size(760, 247);
+            this.modinfo_dependencies_tab.Size = new System.Drawing.Size(760, 252);
             this.modinfo_dependencies_tab.TabIndex = 5;
             this.modinfo_dependencies_tab.Text = "Dependencies";
             this.modinfo_dependencies_tab.UseVisualStyleBackColor = true;
@@ -1735,7 +1736,7 @@
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(754, 241);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(754, 246);
             this.tableLayoutPanel1.TabIndex = 4;
             // 
             // panel4
@@ -1745,7 +1746,7 @@
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel4.Location = new System.Drawing.Point(3, 3);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(748, 114);
+            this.panel4.Size = new System.Drawing.Size(748, 117);
             this.panel4.TabIndex = 1;
             // 
             // olvRequiredMods
@@ -1778,7 +1779,7 @@
             this.olvRequiredMods.Name = "olvRequiredMods";
             this.olvRequiredMods.ShowGroups = false;
             this.olvRequiredMods.ShowItemCountOnGroups = true;
-            this.olvRequiredMods.Size = new System.Drawing.Size(748, 92);
+            this.olvRequiredMods.Size = new System.Drawing.Size(748, 95);
             this.olvRequiredMods.SortGroupItemsByPrimaryColumn = false;
             this.olvRequiredMods.TabIndex = 1;
             this.olvRequiredMods.TintSortColumn = true;
@@ -1875,9 +1876,9 @@
             this.panel5.Controls.Add(this.olvDependentMods);
             this.panel5.Controls.Add(this.label6);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel5.Location = new System.Drawing.Point(3, 123);
+            this.panel5.Location = new System.Drawing.Point(3, 126);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(748, 115);
+            this.panel5.Size = new System.Drawing.Size(748, 117);
             this.panel5.TabIndex = 3;
             // 
             // olvDependentMods
@@ -1908,7 +1909,7 @@
             this.olvDependentMods.Name = "olvDependentMods";
             this.olvDependentMods.ShowGroups = false;
             this.olvDependentMods.ShowItemCountOnGroups = true;
-            this.olvDependentMods.Size = new System.Drawing.Size(748, 97);
+            this.olvDependentMods.Size = new System.Drawing.Size(748, 99);
             this.olvDependentMods.SortGroupItemsByPrimaryColumn = false;
             this.olvDependentMods.TabIndex = 2;
             this.olvDependentMods.TintSortColumn = true;
@@ -1998,7 +1999,7 @@
             this.modinfo_left_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 200F));
             this.modinfo_left_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.modinfo_left_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.modinfo_left_TableLayoutPanel.Size = new System.Drawing.Size(200, 275);
+            this.modinfo_left_TableLayoutPanel.Size = new System.Drawing.Size(200, 280);
             this.modinfo_left_TableLayoutPanel.TabIndex = 0;
             // 
             // modlist_ExpandButton
@@ -2006,7 +2007,7 @@
             this.modlist_ExpandButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.modlist_ExpandButton.Location = new System.Drawing.Point(3, 203);
             this.modlist_ExpandButton.Name = "modlist_ExpandButton";
-            this.modlist_ExpandButton.Size = new System.Drawing.Size(194, 31);
+            this.modlist_ExpandButton.Size = new System.Drawing.Size(194, 34);
             this.modlist_ExpandButton.TabIndex = 0;
             this.modlist_ExpandButton.Text = "Expand mod list";
             this.modlist_ExpandButton.UseVisualStyleBackColor = true;
@@ -2015,9 +2016,9 @@
             // modinfo_ExpandButton
             // 
             this.modinfo_ExpandButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.modinfo_ExpandButton.Location = new System.Drawing.Point(3, 240);
+            this.modinfo_ExpandButton.Location = new System.Drawing.Point(3, 243);
             this.modinfo_ExpandButton.Name = "modinfo_ExpandButton";
-            this.modinfo_ExpandButton.Size = new System.Drawing.Size(194, 32);
+            this.modinfo_ExpandButton.Size = new System.Drawing.Size(194, 34);
             this.modinfo_ExpandButton.TabIndex = 1;
             this.modinfo_ExpandButton.Text = "Expand mod info";
             this.modinfo_ExpandButton.UseVisualStyleBackColor = true;
@@ -2442,7 +2443,7 @@
         private System.Windows.Forms.ToolStripMenuItem noSeekFreeLoadingToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem autoDebugToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem reviewToolStripMenuItem;
-        private System.Windows.Forms.ToolStripStatusLabel labelCenterStatusBar;
+        private System.Windows.Forms.ToolStripStatusLabel labelFillsFreeSpace;
         private System.Windows.Forms.ToolStripStatusLabel appRestartPendingLabel;
         private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem checkForUpdatesToolStripMenuItem;

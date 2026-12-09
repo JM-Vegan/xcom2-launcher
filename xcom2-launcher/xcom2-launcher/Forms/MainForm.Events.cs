@@ -456,7 +456,7 @@ namespace XCOM2Launcher.Forms
                 UpdateExport();
 
             // Shows SplitView message when mod list is active.
-            labelCenterStatusBar.Visible = (e.TabPage == modlist_tab) & (IsModInfoExpanded || IsModListExpanded);
+            labelFillsFreeSpace.Visible = (e.TabPage == modlist_tab) & (IsModInfoExpanded || IsModListExpanded);
         }
 
         private void ExportCheckboxCheckedChanged(object sender, EventArgs e)
@@ -861,37 +861,26 @@ namespace XCOM2Launcher.Forms
 
         #endregion
 
-        #region Expand/Collapse_SplitView
+        #region Expand/Collapse - SplitView
 
         private void modinfo_ExpandButton_Click(object sender, EventArgs e)
         {
-            IsModInfoExpanded = true;
-            labelCenterStatusBar.Visible = true;
             ToggleModInfoSize();
         }
 
         private void modlist_ExpandButton_Click(object sender, EventArgs e)
         {
-            IsModListExpanded = true;
-            labelCenterStatusBar.Visible = true;
             ToggleModListSize();
         }
 
-        private void labelCenterStatusBar_Click(object sender, EventArgs e)
+        private void labelFillsFreeSpace_Click(object sender, EventArgs e)
         {
             if (IsModListExpanded)
-            {
-                IsModListExpanded = false;
                 ToggleModListSize();
-            }
             else if (IsModInfoExpanded)
-            {
-                IsModInfoExpanded = false;
                 ToggleModInfoSize();
-            }
-
-            labelCenterStatusBar.Visible = false;
         }
+
         #endregion
     }
 }
