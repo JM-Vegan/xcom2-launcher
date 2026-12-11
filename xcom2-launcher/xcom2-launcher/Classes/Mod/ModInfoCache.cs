@@ -61,19 +61,19 @@ namespace XCOM2Launcher.Mod
             }
         }
 
-        private static readonly Dictionary<string, string> DescriptonCache = new Dictionary<string, string>();
+        private static readonly Dictionary<long, string> DescriptonCache = new Dictionary<long, string>();
 
-        public static string GetCachedModDescription(string modName, string modDescription)
+        public static string GetModDescription (ModEntry mod)
         {
-            if (DescriptonCache.TryGetValue(modName, out var cachedDescription))
+            if (DescriptonCache.TryGetValue(mod.WorkshopID, out var dsc))
             {
-                return cachedDescription;
+                return dsc;
             }
             else
             {
-                cachedDescription = Tools.ConvertUnicodeToRTF(modDescription);
-                DescriptonCache.Add(modName, cachedDescription);
-                return cachedDescription;
+                dsc = RtfConverters.ConvertToRtf(mod.Description);
+                DescriptonCache.Add(mod.WorkshopID, dsc);
+                return dsc;
             }
         }
     }
