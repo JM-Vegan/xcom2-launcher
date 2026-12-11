@@ -1870,7 +1870,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel5.Location = new System.Drawing.Point(3, 117);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(748, 107);
+            this.panel5.Size = new System.Drawing.Size(748, 108);
             this.panel5.TabIndex = 3;
             // 
             // olvDependentMods
@@ -1901,7 +1901,7 @@
             this.olvDependentMods.Name = "olvDependentMods";
             this.olvDependentMods.ShowGroups = false;
             this.olvDependentMods.ShowItemCountOnGroups = true;
-            this.olvDependentMods.Size = new System.Drawing.Size(748, 89);
+            this.olvDependentMods.Size = new System.Drawing.Size(748, 90);
             this.olvDependentMods.SortGroupItemsByPrimaryColumn = false;
             this.olvDependentMods.TabIndex = 2;
             this.olvDependentMods.TintSortColumn = true;
