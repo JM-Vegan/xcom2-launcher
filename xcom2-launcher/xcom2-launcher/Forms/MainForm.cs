@@ -669,7 +669,7 @@ namespace XCOM2Launcher.Forms
 
             if (m != null)
             {
-                modinfo_info_DescriptionRichTextBox.Rtf = m.GetDescription(true, m.Name);
+                modinfo_info_DescriptionRichTextBox.Rtf = ModDescriptionCache.GetDescription(m, true);
             }
         }
 

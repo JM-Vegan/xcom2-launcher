@@ -1,23 +1,39 @@
-﻿using XCOM2Launcher.Helper;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using XCOM2Launcher.Helper;
 
 namespace XCOM2Launcher.Mod
 {
     internal static class ModDescriptionCache
     {
-        private static readonly Dictionary<string, string> Cache = new Dictionary<string, string>();
+        private static readonly Dictionary<long, string> Cache = new Dictionary<long, string>();
 
-        public static string GetCachedModDescription(string modName, string modDescription)
+        public static string GetDescription(ModEntry mod, bool cleanBbCode)
         {
-            if (Cache.TryGetValue(modName, out var cachedDescription))
+            if (Cache.TryGetValue(mod.WorkshopID, out var dsc))
             {
-                return cachedDescription;
+                return dsc;
             }
             else
             {
-                cachedDescription = Tools.ConvertUnicodeToRTF(modDescription);
-                Cache.Add(modName, cachedDescription);
-                return cachedDescription;
+            
+                if (!string.IsNullOrEmpty(mod.Description))
+                    dsc = mod.Description;
+                else
+                    dsc = new ModInfo(mod.GetModInfoFile()).Description;
+
+                if (cleanBbCode)
+                {
+                    dsc = TextConverters.GetRtfEscapedString(dsc);
+                    var regexp = new Regex(@"(?<!\\\\)\[(/?)(.*?)(?<!\\\\)\]");
+                    dsc = regexp.Replace(dsc, TextConverters.RTFEvaluator);
+                    var replaceLinebreaks = new Regex(@"(?:\r\n|\r|\n)");
+                    dsc = replaceLinebreaks.Replace(dsc, @"\line ");
+                    dsc = TextConverters.ConvertUnicodeToRTF(dsc);
+                }
+
+                Cache.Add(mod.WorkshopID, dsc);
+                return dsc;
             }
         }
     }

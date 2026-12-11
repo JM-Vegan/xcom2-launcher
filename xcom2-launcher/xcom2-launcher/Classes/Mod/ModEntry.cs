@@ -138,79 +138,8 @@ namespace XCOM2Launcher.Mod
         }
 
 		#region Mod
-
-		public string GetDescription(bool cleanBbCode = false, string modName = null)
-		{
-            string dsc;
-            
-            if (!string.IsNullOrEmpty(Description))
-                dsc = Description;
-            else
-                dsc = new ModInfo(GetModInfoFile()).Description;
-
-            if (cleanBbCode)
-            {
-                dsc = Tools.GetRtfEscapedString(dsc);
-                var regexp = new Regex(@"(?<!\\\\)\[(/?)(.*?)(?<!\\\\)\]");
-                dsc = regexp.Replace(dsc, RTFEvaluator);
-                var replaceLinebreaks = new Regex(@"[\r\n]{1,2}");
-                dsc = replaceLinebreaks.Replace(dsc, @"\line ");
-                dsc = ModDescriptionCache.GetCachedModDescription(modName, dsc);
-
-                return dsc;
-            }
-
-            return dsc;
-        }
     
-        private string RTFEvaluator(Match match)
-        {
-            String output;
-            if (match.Groups[2].Value.StartsWith("url"))
-            {
-                if (match.Groups[1].Value == "/")
-                {
-                    return @"}}}";
-                }
-                else if (match.Groups[2].Value.Length > 3 && match.Groups[2].Value[3] == '=')
-                {
-                    return @"{\field{\*\fldinst{HYPERLINK """ + match.Groups[2].Value.Substring(4) + @"""}}{\fldrslt{\ul ";
-                }
-                else
-                {
-                    return @"{{{";
-                }
-            }
-            else
-            {
-                switch (match.Groups[2].Value)
-                {
-                    case "h1":
-                        output = @"{\fs20 \b ";
-                        break;
-                    case "strike":
-                        output = @"{\strike ";
-                        break;
-                    case "b":
-                        output = @"{\b ";
-                        break;
-                    case "i":
-                        output = @"{\i ";
-                        break;
-                    case "u":
-                        output = @"{\ul ";
-                        break;
-                    default:
-                        output = "";
-                        break;
-                }
-            }
-            if (output != "" && match.Groups[1].Value == "/")
-                output = "}";
-            return output;
-        }
-
-        public async Task LoadOverridesAsync()
+           public async Task LoadOverridesAsync()
         {
             await Task.Run(() =>
             {
