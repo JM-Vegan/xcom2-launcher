@@ -139,7 +139,7 @@ namespace XCOM2Launcher.Mod
 
 		#region Mod
 
-		public string GetDescription(bool cleanBbCode = false)
+		public string GetDescription(bool cleanBbCode = false, string modName = null)
 		{
             string dsc;
             
@@ -155,7 +155,7 @@ namespace XCOM2Launcher.Mod
                 dsc = regexp.Replace(dsc, RTFEvaluator);
                 var replaceLinebreaks = new Regex(@"[\r\n]{1,2}");
                 dsc = replaceLinebreaks.Replace(dsc, @"\line ");
-                dsc = Tools.ConvertUnicodeToRTF(dsc);
+                dsc = ModDescriptionCache.GetCachedModDescription(modName, dsc);
 
                 return dsc;
             }
