@@ -1,15 +1,17 @@
 ﻿using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using XCOM2Launcher.Helper;
 
 namespace XCOM2Launcher.Mod
 {
-    public static class ModChangelogCache
+    public static class ModInfoCache
     {
-        private static readonly log4net.ILog Log = log4net.LogManager.GetLogger(nameof(ModChangelogCache));
-        private static readonly ConcurrentDictionary<long, string> Cache = new ConcurrentDictionary<long, string>();
+        private static readonly log4net.ILog Log = log4net.LogManager.GetLogger(nameof(ModInfoCache));
+        private static readonly ConcurrentDictionary<long, string> ChangeLogCache = new ConcurrentDictionary<long, string>();
 
         private static readonly Regex Regexp = new Regex(
             @"<div class=""detailBox workshopAnnouncement noFooter changeLogCtn"">\s*" +
@@ -20,7 +22,7 @@ namespace XCOM2Launcher.Mod
 
         public static async Task<string> GetChangeLogAsync(long workshopID)
         {
-            if (Cache.TryGetValue(workshopID, out var changelog))
+            if (ChangeLogCache.TryGetValue(workshopID, out var changelog))
             {
                 return changelog;
             }
@@ -47,7 +49,7 @@ namespace XCOM2Launcher.Mod
                         output.AppendLine();
                     }
 
-                    Cache.TryAdd(workshopID, output.ToString());
+                    ChangeLogCache.TryAdd(workshopID, output.ToString());
 
                     return output.ToString();
                 }
@@ -56,6 +58,22 @@ namespace XCOM2Launcher.Mod
             {
                 Log.Warn($"Error loading changelog for Workshop Id: {workshopID}", ex);
                 return "An error occurred while loading the changelog.";
+            }
+        }
+
+        private static readonly Dictionary<string, string> DescriptonCache = new Dictionary<string, string>();
+
+        public static string GetCachedModDescription(string modName, string modDescription)
+        {
+            if (DescriptonCache.TryGetValue(modName, out var cachedDescription))
+            {
+                return cachedDescription;
+            }
+            else
+            {
+                cachedDescription = Tools.ConvertUnicodeToRTF(modDescription);
+                DescriptonCache.Add(modName, cachedDescription);
+                return cachedDescription;
             }
         }
     }

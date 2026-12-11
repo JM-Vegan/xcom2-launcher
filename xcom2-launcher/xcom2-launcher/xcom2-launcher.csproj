@@ -173,7 +173,7 @@
     <Compile Include="Classes\Log4Net\LevelMapping.cs" />
     <Compile Include="Classes\Log4Net\SentryAppender.cs" />
     <Compile Include="Classes\Mod\ColorExtensions.cs" />
-    <Compile Include="Classes\Mod\ModChangelogCache.cs" />
+    <Compile Include="Classes\Mod\ModInfoCache.cs" />
     <Compile Include="Classes\Mod\ModConflict.cs" />
     <Compile Include="Classes\Mod\ModEntry.cs" />
     <Compile Include="Classes\Mod\ModCategory.cs" />
