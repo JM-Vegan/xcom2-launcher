@@ -380,7 +380,7 @@ namespace XCOM2Launcher.Mod
                 {
                     string readmeText = File.ReadAllText(readmePathTxt);
 
-                    if (readmeText.Contains("You created an XCOM 2 Mod Project!"))
+                    if (readmeText.Contains("You created an XCOM 2 Mod Project!") || String.IsNullOrWhiteSpace(readmeText))
                     {
                         return "The mod author did not provide additional information.";
                     }
@@ -392,7 +392,7 @@ namespace XCOM2Launcher.Mod
                 {
                     string readmeText = File.ReadAllText(readmePathMd);
 
-                    if (readmeText.Contains("Describe specific features of your mod."))
+                    if (readmeText.Contains("Describe specific features of your mod.") || String.IsNullOrWhiteSpace(readmeText))
                     {
                         return "The mod author did not provide additional information.";
                     }

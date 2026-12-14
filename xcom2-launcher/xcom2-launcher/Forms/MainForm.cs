@@ -1,17 +1,18 @@
-﻿using System;
+﻿using BrightIdeasSoftware;
+using JR.Utils.GUI.Forms;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
-using System.Linq;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BrightIdeasSoftware;
+using XCOM2Launcher.Classes.Mod;
+using XCOM2Launcher.Helper;
 using XCOM2Launcher.Mod;
 using XCOM2Launcher.XCOM;
-using JR.Utils.GUI.Forms;
-using XCOM2Launcher.Classes.Mod;
 
 namespace XCOM2Launcher.Forms
 {
@@ -673,6 +674,21 @@ namespace XCOM2Launcher.Forms
             }
         }
 
+        private void UpdateModReadme(ModEntry m)
+        {
+            modinfo_readme_RichTextBox.Clear();
+
+            var readmeText = m.GetReadMe();
+
+            if (RtfConverters.HasBbCode(readmeText))
+            {
+                readmeText = RtfConverters.ConvertToRtf(readmeText);
+                modinfo_readme_RichTextBox.Rtf = readmeText;
+            }
+            else
+                modinfo_readme_RichTextBox.Text = readmeText;
+        }
+
         private void UpdateDependencyInformation(ModEntry m)
         {
             if (m == null)
@@ -726,7 +742,7 @@ namespace XCOM2Launcher.Forms
             modInfoNotesText.ReadOnly = false;
             UpdateModDescription(m);
             UpdateModChangeLog(m);
-            modinfo_readme_RichTextBox.Text = m.GetReadMe();
+            UpdateModReadme(m);
             modinfo_image_picturebox.ImageLocation = m.Image;
             
             // Init handler for property changes
