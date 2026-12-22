@@ -636,8 +636,29 @@ namespace XCOM2Launcher.Forms
             if (modinfo_tabcontrol.SelectedTab != modinfo_changelog_tab || m == null)
                 return;
 
+            modinfo_changelog_richtextbox.Clear();
+
+            // Cached changelogs.
+            if (ModInfoCache.ChangeLogCache.TryGetValue(m.WorkshopID, out string changelogText))
+            {
+                modinfo_changelog_richtextbox.Rtf = changelogText;
+                return;
+            }
+
             modinfo_changelog_richtextbox.Text = "Loading...";
-            modinfo_changelog_richtextbox.Text = await ModInfoCache.GetChangeLogAsync(m.WorkshopID);
+
+            bool success;
+            (changelogText, success) = await ModInfoCache.GetChangeLogAsync(m.WorkshopID);
+
+            if (success)
+            {
+                changelogText = RtfConverters.ConvertToRtf(changelogText, false);
+                ModInfoCache.ChangeLogCache.TryAdd(m.WorkshopID, changelogText);
+                modinfo_changelog_richtextbox.Rtf = changelogText;
+            }
+            else
+                modinfo_changelog_richtextbox.Text = changelogText;
+
         }
 
         private void ControlLinkClicked(object sender, LinkClickedEventArgs e)
