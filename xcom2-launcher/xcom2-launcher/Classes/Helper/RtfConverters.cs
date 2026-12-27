@@ -80,7 +80,7 @@ namespace XCOM2Launcher.Helper
             if (tagLower.StartsWith("quote=") && !isCloseTag)
             {
                 if (tag.Length > 5)
-                    return $@"\pard\par\li400 Originally posted by {{\b {tag.Substring(6)}}}:";
+                    return $@"\pard\par\li400{{\cf5 Originally posted by {{\b {tag.Substring(6)}}}:";
                 else
                     return @"\pard\par\li400 ";
             }
@@ -89,6 +89,8 @@ namespace XCOM2Launcher.Helper
                 switch (tagLower)
                 {
                     case "code": case "quote":
+                        output = @"}\par\pard ";
+                        break;
                     case "list": case "olist": case "ulist":
                         output = @"\par\pard ";
                         break;
@@ -109,13 +111,13 @@ namespace XCOM2Launcher.Helper
                 switch (tagLower)
                 {
                     case "h1":
-                        output = @"{\fs21\b ";
+                        output = @"{\fs22\cf1 ";
                         break;
                     case "h2":
-                        output = @"{\fs20\b ";
+                        output = @"{\fs21\cf1 ";
                         break;
                     case "h3":
-                        output = @"{\fs19\b ";
+                        output = @"{\fs20\cf1 ";
                         break;
                     case "b":
                         output = @"{\b ";
@@ -127,19 +129,22 @@ namespace XCOM2Launcher.Helper
                         output = @"{\ul ";
                         break;
                     case "*":
-                        output = @"\bullet ";
+                        output = @"{\fs22\bullet} ";
                         break;
                     case "hr":
-                        output = @"\pard\qc " +
+                        output = @"\pard\qc {\cf5" +
                                     "-----------------------------------------" +
                                     "-----------------------------------------" +
-                                    @"\par\pard ";
+                                    @"}\par\pard ";
                         break;
                     case "strike": case "spoiler":
-                        output = @"{\strike ";
+                        output = @"{\cf5\strike ";
                         break;
-                    case "code": case "quote":
-                        output = @"\pard\par\li400 ";
+                    case "code":
+                        output = @"\pard\par\li400{\cf3 ";
+                        break;
+                    case "quote":
+                        output = @"\pard\par\li400{\cf5 ";
                         break;
                     case "list": case "olist": case "ulist":
                         output = @"\pard\li250\fi-200 ";
@@ -221,13 +226,13 @@ namespace XCOM2Launcher.Helper
                 switch (tagLower)
                 {
                     case "h1":
-                        output = @"{\fs21\b ";
+                        output = @"{\fs22\cf1 ";
                         break;
                     case "h2":
-                        output = @"{\fs20\b ";
+                        output = @"{\fs21\cf1 ";
                         break;
                     case "h3":
-                        output = @"{\fs19\b ";
+                        output = @"{\fs20\cf1 ";
                         break;
                     case "b":
                         output = @"{\b ";
@@ -239,13 +244,13 @@ namespace XCOM2Launcher.Helper
                         output = @"{\ul ";
                         break;
                     case "s": case "strike":
-                        output = @"{\strike ";
+                        output = @"{\cf5\strike ";
                         break;
                     case "ul": case "ol":
                         output = @"\pard\li200\fi-200 ";
                         break;
                     case "li":
-                        output = @"\bullet ";
+                        output = @"{\fs22\bullet} ";
                         break;
                     case "br":
                         output = @"\par ";
@@ -478,6 +483,12 @@ namespace XCOM2Launcher.Helper
         internal static string ConvertToRtf(string s, bool isBbCode)
         {
             var RtfHeader = @"{\rtf1\ansi\deff0";
+            // Color table:
+            RtfHeader += @"{\colortbl;\blue150;" +      // Blue
+                         @"\red212\green160\blue23;" +  // Yellow
+                         @"\green70;" +   // Green
+                         @"\red211\green47\blue47;" +   // Red
+                         @"\red85\green85\blue85;}";    // Grey
 
             if (string.IsNullOrWhiteSpace(s))
                 s = string.Empty;
@@ -504,7 +515,7 @@ namespace XCOM2Launcher.Helper
                     //  f1 = Microsoft YaHei - Selected font for Chinese, Japanese, bullets, dingbats...
                     //  f2 = Malgun Gothic - Selected font for Korean
 
-                    RtfHeader = RtfHeader + @"{\fonttbl" +
+                    RtfHeader += @"{\fonttbl" +
                         @"{\f0\fnil\fcharset0 Microsoft Sans Serif;}" +
                         @"{\f1\fnil\fcharset134 Microsoft YaHei;}" +
                         @"{\f2\fnil\fcharset129 Malgun Gothic;}}\f0";
@@ -515,7 +526,7 @@ namespace XCOM2Launcher.Helper
                     s = ConvertUnicodeCharsWindows(s);
             }
 
-            return $"{RtfHeader} {s}}}";
+            return $"{RtfHeader}{s}}}";
         }
         #endregion
 
